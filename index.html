@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              clifford: "#da373d",
+              "bike-primary": "#E76F51",
+              "hero-background": "#E76F511A",
+            },
+            fontFamily: {
+              manrope: ["Manrope", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+    </style>
+    <script
+      src="https://kit.fontawesome.com/4ec68af8dc.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Rinterio</title>
+    <link rel="icon" href="" />
+  </head>
+
+  <body class="font-manrope">
+    <header class="container mx-auto px-4">
+      <nav>
+        <div class="navbar bg-base-100">
+          <!--mobile device-->
+          <div class="navbar-start">
+            <div class="dropdown lg:hidden" id="mobileDropdown">
+              <div
+                tabindex="0"
+                role="button"
+                class="btn btn-ghost"
+                id="mobileMenuBtn"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h8m-8 6h16"
+                  />
+                </svg>
+              </div>
+              <ul
+                tabindex="0"
+                class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+                id="mobileMenu"
+                style="display: none"
+              >
+                <!--mobile device-->
+                <li>
+                  <a class="font-extrabold text-gray-700" href="#">Home</a>
+                </li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact Us</a></li>
+              </ul>
+            </div>
+            <a class="btn btn-ghost font-extrabold text-xl sm:text-2xl lg:text-4xl"
+              ><img
+                src="./assets/arrow-up-right-01.png"
+                alt="Rinterio Logo"
+                class="w-6 h-6 sm:w-8 sm:h-8"
+              />Rinterio</a
+            >
+          </div>
+          <!--lg Device-->
+          <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1 text-gray-500">
+              <!--nav menu-->
+              <li><a class="font-extrabold text-gray-700">Home</a></li>
+              <li><a>Services</a></li>
+              <li><a>Portfolio</a></li>
+              <li><a>Blogs</a></li>
+              <li><a>Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="navbar-end">
+            <div class="hidden lg:flex space-x-3">
+              <button
+                class="btn btn-ghost btn-circle bg-white border-1 border-gray-200"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </button>
+              <div
+                tabindex="0"
+                role="button"
+                class="btn btn-ghost btn-circle bg-white border-1 border-gray-200"
+              >
+                <div class="indicator">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <a
+              class="btn font-extrabold text-sm sm:text-lg lg:text-xl bg-lime-400 hover:bg-lime-400 rounded-3xl px-3 sm:px-6"
+              id="bookConsultBtn"
+              ><span class="hidden sm:inline">Book Consult</span><span class="sm:hidden">Book</span>
+              <img
+                src="./assets/arrow-up-right-01.png"
+                alt="Book Consult Arrow"
+                class="w-4 h-4 sm:w-5 sm:h-5"
+            /></a>
+          </div>
+        </div>
+      </nav>
+      <!--hero section-->
+      <div class="px-4">
+        <img class="mx-auto w-full max-w-2xl" src="./assets/banner.png" alt="Banner" />
+        <div class="">
+          <div class="hero-content text-center mx-auto">
+            <div class="max-w-4xl px-4">
+              <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight">
+                A barn house of this design has a <br class="hidden sm:block" />striking appearance
+              </h1>
+              <p class="py-6 sm:py-8 lg:py-10 text-sm sm:text-base lg:text-lg">
+                The barn house captivates with its blend of rustic charm and
+                modern sophistication, featuring weathered wood, sleek metal
+                accents, and large windows that flood the space with natural
+                light.
+              </p>
+              <button
+                class="btn text-sm sm:text-lg font-bold rounded-3xl bg-lime-400 hover:bg-lime-400 px-4 sm:px-6"
+                id="heroViewDetailsBtn"
+              >
+                View Details
+                <img
+                  src="./assets/arrow-up-right-01.png"
+                  alt="View Details Arrow"
+                  class="w-4 h-4 sm:w-5 sm:h-5"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="container mx-auto px-4">
+      <!--We design thoughtful, liveable spaces-->
+      <section class="my-16 sm:my-24 lg:my-32">
+        <div class="flex flex-col lg:flex-row justify-around items-center gap-8 lg:gap-12">
+          <div class="relative w-full lg:w-1/2">
+            <img
+              class="absolute top-[-30px] left-[-30px] sm:top-[-40px] sm:left-[-40px] lg:top-[-50px] lg:left-[-45px] w-8 h-8 sm:w-10 sm:h-10 lg:w-auto lg:h-auto"
+              src="./assets/Vector.png"
+              alt=""
+            />
+            <div class="space-y-4 mb-8">
+              <img src="./assets/Frame 14.png" alt="" class="w-20 sm:w-24" />
+              <h1 class="font-extrabold text-xl sm:text-2xl lg:text-3xl">
+                We design thoughtful,<br />
+                liveable spaces
+              </h1>
+              <p class="text-sm sm:text-base lg:text-lg font-semibold">
+                The barn house captivates with its blend of rustic charm and
+                modern sophistication, featuring weathered wood, sleek
+                metal accents.
+              </p>
+            </div>
+            <div class="flex items-center my-6 lg:my-10 shadow-lg p-4 sm:p-6 lg:p-10 rounded-lg">
+              <div class="flex-shrink-0">
+                <img src="./assets/commercial.png" alt="" class="w-12 h-12 sm:w-16 sm:h-16" />
+              </div>
+              <div class="ml-4 sm:ml-5">
+                <h1 class="font-extrabold text-lg sm:text-xl">Commercial</h1>
+                <p class="font-medium text-sm sm:text-base lg:text-lg">
+                  The barn house captivates with its blend of rustic charm
+                  and modern.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center my-6 lg:my-10 shadow-lg p-4 sm:p-6 lg:p-10 rounded-lg">
+              <div class="flex-shrink-0">
+                <img src="./assets/residential.png" alt="" class="w-12 h-12 sm:w-16 sm:h-16" />
+              </div>
+              <div class="ml-4 sm:ml-5">
+                <h1 class="font-extrabold text-lg sm:text-xl">Residential</h1>
+                <p class="font-medium text-sm sm:text-base lg:text-lg">
+                  The barn house captivates with its blend of rustic charm
+                  and modern.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="w-full lg:w-1/2">
+            <img class="w-full rounded-lg" src="./assets/Rectangle.png" alt="" />
+          </div>
+        </div>
+      </section>
+      <!--number-->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 text-center my-16">
+        <div class="space-y-3 lg:space-y-5">
+          <img class="mx-auto w-8 h-8 sm:w-10 sm:h-10" src="./assets/comment-01.png" alt="" />
+          <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-5xl">235+</h1>
+          <p class="text-xs sm:text-sm lg:text-base">Happy Client Review</p>
+        </div>
+        <div class="space-y-3 lg:space-y-5">
+          <img class="mx-auto w-8 h-8 sm:w-10 sm:h-10" src="./assets/departement.png" alt="" />
+          <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-5xl">50+</h1>
+          <p class="text-xs sm:text-sm lg:text-base">Work Departments</p>
+        </div>
+        <div class="space-y-3 lg:space-y-5">
+          <img class="mx-auto w-8 h-8 sm:w-10 sm:h-10" src="./assets/Group 8.png" alt="" />
+          <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-5xl">30k+</h1>
+          <p class="text-xs sm:text-sm lg:text-base">Our Happy Client</p>
+        </div>
+        <div class="space-y-3 lg:space-y-5">
+          <img class="mx-auto w-8 h-8 sm:w-10 sm:h-10" src="./assets/user-multiple.png" alt="" />
+          <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-5xl">307+</h1>
+          <p class="text-xs sm:text-sm lg:text-base">Staff Members</p>
+        </div>
+      </section>
+      <!--Our Works Process-->
+      <section class="my-16 sm:my-24 lg:my-32">
+        <div class="space-y-4 text-center mb-8 lg:mb-12">
+          <img class="mx-auto w-16 sm:w-20" src="./assets/Frame 14 (2).png" alt="" />
+          <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-5xl">Our Works Process</h1>
+          <p class="text-sm sm:text-base px-4">
+            The barn house captivates with its blend of rustic charm and modern
+            sophistication, featuring weathered wood, sleek metal accents.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          <div class="card bg-pink-300 text-black">
+            <div class="card-body p-4 sm:p-6">
+              <img class="w-10 sm:w-12" src="./assets/Group 3.png" alt="" />
+              <h2 class="font-extrabold text-lg sm:text-xl">Concept</h2>
+              <p class="font-semibold text-gray-700 text-sm sm:text-base">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+            </div>
+          </div>
+          <div class="card bg-yellow-300 text-black">
+            <div class="card-body p-4 sm:p-6">
+              <img class="w-10 sm:w-12" src="./assets/Group.png" alt="" />
+              <h2 class="font-extrabold text-lg sm:text-xl">Design Process</h2>
+              <p class="font-semibold text-gray-700 text-sm sm:text-base">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+            </div>
+          </div>
+          <div class="card bg-green-300 text-black">
+            <div class="card-body p-4 sm:p-6">
+              <img class="w-10 sm:w-12" src="./assets/Group 5.png" alt="" />
+              <h2 class="font-extrabold text-lg sm:text-xl">Supervision</h2>
+              <p class="font-semibold text-gray-700 text-sm sm:text-base">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+            </div>
+          </div>
+          <div class="card bg-blue-300 text-black">
+            <div class="card-body p-4 sm:p-6">
+              <img class="w-10 sm:w-12" src="./assets/budget-planning 1.png" alt="" />
+              <h2 class="font-extrabold text-lg sm:text-xl">Budget Planning</h2>
+              <p class="font-semibold text-gray-700 text-sm sm:text-base">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!--Our Latest Portfolio-->
+      <section id="portfolio" class="my-16 sm:my-24 lg:my-32">
+        <div class="space-y-4 text-center mb-8 lg:mb-12">
+          <img
+            class="mx-auto w-16 sm:w-20"
+            src="./assets/Frame 14 (1).png"
+            alt="Portfolio"
+          />
+          <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-5xl">Our Latest Portfolio</h1>
+          <p class="text-sm sm:text-base px-4">
+            The barn house captivates with its blend of rustic charm and modern
+            sophistication, featuring weathered wood, sleek metal accents.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-5">
+          <div class="lg:col-span-3 flex flex-col lg:flex-row items-center shadow-lg p-4 lg:p-5 rounded-xl">
+            <div class="w-full lg:w-auto mb-4 lg:mb-0">
+              <img src="./assets/img1.png" alt="" class="w-full lg:w-auto rounded-lg" />
+            </div>
+            <div class="space-y-3 lg:space-y-4 lg:ml-5">
+              <h1 class="font-extrabold text-lg lg:text-xl">Commercial</h1>
+              <p class="font-medium text-sm lg:text-lg">
+                The barn house captivates with its blend of rustic charm
+                and modern. The barn house captivates with its blend of
+                rustic charm and modern.
+              </p>
+              <a
+                class="flex items-center text-sm lg:text-lg font-bold bg-white view-details-btn"
+                href="javascript:void(0);"
+                >View Details<img
+                  class="ml-2 lg:ml-3 w-4 h-4 lg:w-5 lg:h-5"
+                  src="./assets/arrow-up-right-011.png"
+                  alt=""
+              /></a>
+            </div>
+          </div>
+          <div class="shadow-lg p-4 lg:p-5 rounded-xl">
+            <img src="./assets/img2.png" alt="" class="w-full rounded-lg" />
+          </div>
+          <div class="shadow-lg p-4 lg:p-5 rounded-xl">
+            <img src="./assets/img3.png" alt="" class="w-full rounded-lg" />
+          </div>
+          <div
+            class="lg:col-span-2 flex flex-col lg:flex-row items-center shadow-lg p-4 lg:p-5 rounded-xl"
+          >
+            <div class="w-full lg:w-auto mb-4 lg:mb-0">
+              <img class="w-full lg:w-auto rounded-lg" src="./assets/img4.png" alt="" />
+            </div>
+            <div class="space-y-3 lg:space-y-4 lg:ml-5">
+              <h1 class="font-extrabold text-lg lg:text-xl">Commercial</h1>
+              <p class="font-medium text-sm lg:text-lg">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+              <a
+                class="flex items-center text-sm lg:text-lg font-bold bg-white view-details-btn"
+                href="javascript:void(0);"
+                >View Details<img
+                  class="ml-2 lg:ml-3 w-4 h-4 lg:w-5 lg:h-5"
+                  src="./assets/arrow-up-right-011.png"
+                  alt=""
+              /></a>
+            </div>
+          </div>
+          <div class="shadow-lg p-4 lg:p-5 rounded-xl">
+            <img src="./assets/img5.png" alt="" class="w-full rounded-lg" />
+          </div>
+        </div>
+      </section>
+      <!--Read Our Articles and News-->
+      <section class="my-16 sm:my-24 lg:my-32">
+        <div class="space-y-4 text-center mb-8 lg:mb-12">
+          <img class="mx-auto w-16 sm:w-20" src="./assets/Frame 14 (3).png" alt="" />
+          <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-5xl">Read Our Articles and News</h1>
+          <p class="text-sm sm:text-base px-4">
+            The barn house captivates with its blend of rustic charm and modern
+            sophistication, featuring weathered wood, sleek metal accents.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="card bg-base-100 shadow-xl">
+            <figure class="px-6 pt-6">
+              <img src="./assets/article1.png" alt="Article" class="rounded-xl w-full" />
+            </figure>
+            <div class="card-body p-6">
+              <img src="./assets/Frame 54.png" alt="" class="w-20 mb-2" />
+              <h2 class="card-title text-lg">
+                How to choose the furniture right of your home.
+              </h2>
+              <p class="text-sm">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+              <a class="flex items-center text-sm font-bold bg-white mt-2"
+                >View Details<img
+                  class="ml-2 w-4 h-4"
+                  src="./assets/arrow-up-right-011.png"
+                  alt=""
+              /></a>
+            </div>
+          </div>
+          <div class="card bg-base-100 shadow-xl">
+            <figure class="px-6 pt-6">
+              <img src="./assets/article2.png" alt="Article" class="rounded-xl w-full" />
+            </figure>
+            <div class="card-body p-6">
+              <img src="./assets/Frame 54.png" alt="" class="w-20 mb-2" />
+              <h2 class="card-title text-lg">
+                How to choose the furniture right of your home.
+              </h2>
+              <p class="text-sm">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+              <a class="flex items-center text-sm font-bold bg-white mt-2"
+                >View Details<img
+                  class="ml-2 w-4 h-4"
+                  src="./assets/arrow-up-right-011.png"
+                  alt=""
+              /></a>
+            </div>
+          </div>
+          <div class="card bg-base-100 shadow-xl">
+            <figure class="px-6 pt-6">
+              <img src="./assets/article3.png" alt="Article" class="rounded-xl w-full" />
+            </figure>
+            <div class="card-body p-6">
+              <img src="./assets/Frame 54.png" alt="" class="w-20 mb-2" />
+              <h2 class="card-title text-lg">
+                How to choose the furniture right of your home.
+              </h2>
+              <p class="text-sm">
+                The barn house captivates with its blend of rustic charm
+                and modern.
+              </p>
+              <a class="flex items-center text-sm font-bold bg-white mt-2"
+                >View Details<img
+                  class="ml-2 w-4 h-4"
+                  src="./assets/arrow-up-right-011.png"
+                  alt=""
+              /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!--Let’s Discuss Next Project-->
+      <section>
+        <div class="space-y-4 text-center">
+          <img class="mx-auto" src="./assets/Frame 14 (4).png" alt="" />
+          <h1 class="font-extrabold text-5xl">Let’s Discuss Next Project</h1>
+          <p>
+            The barn house captivates with its blend of rustic charm and modern
+            sophistication,<br />
+            featuring weathered wood, sleek metal accents.
+          </p>
+        </div>
+        <div class="flex items-center flex-col mb-28">
+          <form class="mt-2 space-y-4 w-full max-w-md mx-auto px-2 sm:px-4" id="contactForm">
+            <div>
+              <label for="name" class="sr-only">Name</label>
+              <input type="text" id="name" name="name" class="input input-bordered w-full focus:border-lime-400 focus:ring-2 focus:ring-lime-400" placeholder="Your Name" required autocomplete="name">
+            </div>
+            <div>
+              <label for="email" class="sr-only">Email</label>
+              <input type="email" id="email" name="email" class="input input-bordered w-full focus:border-lime-400 focus:ring-2 focus:ring-lime-400" placeholder="Your Email" required autocomplete="email">
+            </div>
+            <div>
+              <label for="project" class="sr-only">Project Details</label>
+              <textarea id="project" name="project" class="textarea textarea-bordered w-full focus:border-lime-400 focus:ring-2 focus:ring-lime-400" placeholder="Tell us about your project" rows="4" required autocomplete="off"></textarea>
+            </div>
+            <button type="submit" class="btn mt-4 bg-lime-400 hover:bg-lime-500 rounded-3xl font-bold w-full focus:outline-none focus:ring-2 focus:ring-lime-400 transition duration-300">
+              Submit
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer footer-center bg-black text-primary-content p-6 sm:p-10">
+      <aside class="space-y-4 sm:space-y-5 text-gray-300">
+        <a class="btn btn-ghost font-extrabold text-xl sm:text-2xl lg:text-4xl"
+          ><img
+            src="./assets/arrow-up-right-01.png"
+            alt="Rinterio Logo"
+            class="w-6 h-6 sm:w-8 sm:h-8"
+          />Rinterio</a
+        >
+        <p class="font-semibold text-sm sm:text-base px-4">
+          The barn house captivates with its blend of rustic charm and modern
+          sophistication, featuring weathered wood, sleek metal accents.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-8 lg:gap-32 text-sm sm:text-base">
+          <p>Home</p>
+          <p>Services</p>
+          <p>Portfolio</p>
+          <p>Blogs</p>
+          <p>Contact Us</p>
+        </div>
+      </aside>
+      <nav>
+        <div class="grid grid-flow-col gap-4">
+          <a
+            class="btn font-extrabold text-sm sm:text-lg lg:text-xl bg-lime-400 hover:bg-lime-400 rounded-3xl px-4 sm:px-6"
+            ><span class="hidden sm:inline">Book Consult</span><span class="sm:hidden">Book</span>
+            <img src="./assets/arrow-up-right-01.png" alt="Book Consult Arrow" class="w-4 h-4 sm:w-5 sm:h-5"
+          /></a>
+        </div>
+      </nav>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>
